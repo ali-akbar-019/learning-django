@@ -1,0 +1,32 @@
+{% extends 'todo/base.html' %}
+{%block title%} Templating {%endblock%}
+
+{%block content%}
+
+<h1>
+    {{ name}}
+</h1>
+<h1>
+    {{age}}
+</h1>
+<h1>
+    {{skills}}
+</h1>
+<ul>
+    {% for skill in skills%}
+    <li>
+        {{skill}}
+    </li>
+    {% endfor %}
+</ul>
+
+{% if skills|length > 0%}
+<p>
+    {{name}} is a good person
+</p>
+{% elif 'DJANGO' in skills %}
+<p>
+    {{name}} knows django thats awesome
+</p>
+{%endif%}
+{%endblock%}

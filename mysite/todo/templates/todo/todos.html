@@ -1,0 +1,24 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Todo{% endblock %}
+
+{% block content %}
+
+<ul>
+    {% for todo in todos %}
+    <li>
+        <br>
+        {{ todo.id }} - {{ todo.title }} <br>
+        (Done: {{ todo.done }})
+        (Owned by: {{ todo.owner.name }})
+    </li>
+    {% endfor %}
+</ul>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+
+{% endblock %}
